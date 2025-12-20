@@ -1,5 +1,6 @@
 package com.example;
 
+import com.launchdarkly.eventsource.StreamException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,7 +17,7 @@ public class KafkaEventController {
     KafkaEventProducer kafkaEventProducer;
 
     @GetMapping("/publish")
-    public ResponseEntity<Map> publishWikimediaEvents() throws InterruptedException {
+    public ResponseEntity<Map> publishWikimediaEvents() throws InterruptedException, StreamException {
         kafkaEventProducer.publish();
         return ResponseEntity.ok().body(Map.of("status","SUCCESS"));
     }
